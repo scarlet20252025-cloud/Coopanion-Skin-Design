@@ -58,7 +58,7 @@ Paint the fully closed key of a calm blink. Each eye has one tapered closed eyel
 Paint the halfway key of the same blink. The upper eyelid descends at the original eye corners and covers the upper iris and eye white. The lower eye contour stays near its original position, with only the lower iris and sclera visible. Preserve the iris shape behind the lid. Paint one moving upper lash line and keep the mouth neutral.
 ```
 
-其他表情沿用同一输入和固定点，只改表情母版明确变化的眼眉嘴。说话用小口型沿原嘴中线。拎起可参考星眠的挤眼和小闭嘴，星云 v2 的构图保留原斜向头位和近眼宽于远眼的透视。
+其他表情沿用同一输入和固定点，只改表情母版明确变化的眼眉嘴。说话用小口型沿原嘴中线。宿主抓取状态可选用原脸图集中的挤眼或闭眼格，保持原头位和透视。抓取期间的身体继续使用原站姿层。
 
 已跑通的两种结构都共享一个条件，每一帧的可见眼区只能由一套五官画稿负责。整脸来源可复用黑金魔女的画稿思路，逐眼绑定仅在已有干净底板和独立眼稿时沿用星云 v2 的眼睑遮盖方法。返修优先走现有角色的运行入口。[已通过的三帧画稿对照](../examples/star-witch/review/matched-blink-art.jpg) · [黑金魔女实际生图提示词](../examples/star-witch/work/face-repair/闭眼母版提示词.md) · [整脸配准与单帧生成代码](../examples/star-witch/matched_blink.py) · [星云 v2 逐眼运行实现](../examples/star-witch/docs/cases/xingyun-v2/figure.js)
 
