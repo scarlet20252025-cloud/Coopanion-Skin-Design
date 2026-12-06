@@ -18,15 +18,15 @@ Image 1 is the complete approved illustration and sole edit target. Preserve its
 
 ## 独立活动件
 
-已有完整干净件时直接复用。首次拆出的残片只负责定位。提示词点名要修复的断口，比如前襟被手遮住的边、袖口背面、缺失的袜沿或鞋尖。让模型返回一张完整的独立透明件，部件自身有连续边缘，画内不带邻件。按实际运动范围补足关节和隐藏搭接，外露画面仍以原衣服的遮挡为准。
+已有干净件时直接复用。首次拆出的残片只负责定位。给模型的定位稿先清掉裙边、外套、头发等邻件像素。先看穿衣动作，点名实际露出的断口并写清补画截止位置。全程被挡住的边缘按母版的遮挡轮廓保留。
 
 ```text
-Image 1 is the complete approved clothed master and defines angle, scale, palette, pose and occlusion. Image 2, if provided, identifies the exact visible [near/far part] to complete. Draw one connected transparent component in that pose. Preserve the visible [cuff, palm, toes, footwear or hair ornament] at the original scale and angle. Include [joint/root] only as far as needed for a continuous join and overlapping coverage under [front occluder] at [motion extremes]. [Front occluder] stays in the costume layer and covers the upper join when assembled. Paint only the specified component. Match original hue, line weight and folds. Keep two reliable placement landmarks [A and B] and the same canvas. Supply a clean RGBA drawing.
+Image 1 is the complete approved clothed master and defines angle, scale, palette, pose and occlusion. Image 2 marks the confirmed opening in the complete clothed [target pose]. It shows that [specific piece] becomes visible between [named edges]. Preserve the original visible component and replace only the missing paint in that opening. Stop at [named occlusion boundary]. Keep the original [two placement landmarks] on the same canvas. Leave persistently covered areas outside the patch. Deliver transparent RGBA for the specified component with no pixels of the neighboring garment, hair or other limb.
 ```
 
 ## 衣襟遮腿的特例
 
-当拿不准外套打开后会露出哪一段，第一张供体直接要完整穿外套的目标姿势。结构以整身通过为准。已有母版袜鞋和近远侧透视优先复用。
+先看完整穿外套的目标姿势。遮挡和已有清晰的袜鞋成立时直接回用原件。只在试摆确实暴露了缺口时，生成完整穿衣姿势判定像素归属。腿没露出来的区域继续交给前襟遮住，腿贴图的上缘也不带裙摆。
 
 ```text
 Edit the complete master in Image 1, still wearing the intact original coat and skirt. Draw only the requested [step pose] at the same camera angle. Keep the near and far legs in their original perspective, including the same individual socks, seams and shoes. Keep the front coat panels physically in front of the covered leg areas. Draw the rear panels behind the legs where indicated by the master. Show the original coat overlap at every edge. Reveal only the small piece that naturally peeks through [named opening] in this pose. Preserve all other costume coverage. Return one full clothed animation pose, on transparent RGBA at the original composition.
