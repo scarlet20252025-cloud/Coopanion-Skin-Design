@@ -10,7 +10,7 @@ Image 1 gives the character identity, clothing and original brushwork. Image 2, 
 
 ## 去件补底
 
-用于胸口、披肩、裙片、发根或脸的铺底。看目标姿势里会露出哪里，然后填缺口。
+用于胸口、披肩、裙片、发根或脸的铺底。拆完活动件后，用下方提示词补齐目标动作会露出的底图，与独立活动件并行生成。比如外套移开后补出内搭和后发，腿摆开后补出腿后真实存在的后发。
 
 ```text
 Image 1 is the complete approved illustration and sole edit target. Preserve its framing, direction, proportions, colors and linework. Remove only [item] from this view. Reconstruct [fabric / hair / skin] that actually becomes visible behind it when [exact motion]. Continue the original [seam, trim, fold, pattern] smoothly across this small opening. Keep [named fixed marks] and all unchanged surrounding artwork at their original positions. Return the complete edited illustration on the same canvas, with genuine transparent surroundings. Do not draw any guides or extra pieces.
@@ -18,7 +18,7 @@ Image 1 is the complete approved illustration and sole edit target. Preserve its
 
 ## 独立活动件
 
-已有干净件时直接复用。首次拆出的残片只负责定位。按实际运动范围补足关节，外露画面仍以原衣服的遮挡为准。
+已有完整干净件时直接复用。首次拆出的残片只负责定位。提示词点名要修复的断口，比如前襟被手遮住的边、袖口背面、缺失的袜沿或鞋尖。让模型返回一张完整的独立透明件，部件自身有连续边缘，画内不带邻件。按实际运动范围补足关节和隐藏搭接，外露画面仍以原衣服的遮挡为准。
 
 ```text
 Image 1 is the complete approved clothed master and defines angle, scale, palette, pose and occlusion. Image 2, if provided, identifies the exact visible [near/far part] to complete. Draw one connected transparent component in that pose. Preserve the visible [cuff, palm, toes, footwear or hair ornament] at the original scale and angle. Include [joint/root] only as far as needed for a continuous join and overlapping coverage under [front occluder] at [motion extremes]. [Front occluder] stays in the costume layer and covers the upper join when assembled. Paint only the specified component. Match original hue, line weight and folds. Keep two reliable placement landmarks [A and B] and the same canvas. Supply a clean RGBA drawing.
