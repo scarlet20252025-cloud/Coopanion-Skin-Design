@@ -5,7 +5,7 @@
 | 文件 | 用途 |
 | --- | --- |
 | [绘制流程](drawing/WORKFLOW.md) | 定遮挡和运动范围，给模型分派整件任务，装配到预览 |
-| [生图提示词](drawing/PROMPTS.md) | 去件补底、完整独立件、整脸表情、独立坐姿及回炉提示 |
+| [生图提示词](drawing/PROMPTS.md) | 去件补底、完整独立件、[可直接执行的眨眼返修](drawing/PROMPTS.md#眨眼与表情制作)、独立坐姿 |
 | [动作基线](drawing/MOTION.md) | 星眠、星云已验收的动作实现及验收要点 |
 
 黑金魔女 0.1.2 的素材、运行代码和复现命令位于 [发布案例](examples/star-witch/README.md)。

@@ -32,15 +32,35 @@ Image 1 is the complete approved clothed master and defines angle, scale, palett
 Edit the complete master in Image 1, still wearing the intact original coat and skirt. Draw only the requested [step pose] at the same camera angle. Keep the near and far legs in their original perspective, including the same individual socks, seams and shoes. Keep the front coat panels physically in front of the covered leg areas. Draw the rear panels behind the legs where indicated by the master. Show the original coat overlap at every edge. Reveal only the small piece that naturally peeks through [named opening] in this pose. Preserve all other costume coverage. Return one full clothed animation pose, on transparent RGBA at the original composition.
 ```
 
-## 表情与口型
+## 眨眼与表情制作
 
-有可用的表情风格图时把它作为第二张，只指示表情形状。给模型头脸一定要保留上下文，眼角贴着发丝或脸侧时整脸匹配。
+1. **先取合格画稿。** 用户已认可的闭眼图若能找到同角度、同构图的可用整脸原稿，直接复用。若只有眼睛局部截图，作为形态参考。用完整睁眼头部裁图做图 1，保留刘海、两眼、下颌和固定饰件；图 2 用用户认可的闭眼参考。有生图补全过、眼区连续的无五官脸底时可加为图 3。品红透明检查图、挖空眼区和眼线提色图只用于诊断，禁止用作编辑底图。缺半闭、全闭时各生成一张完整头脸，可同轮提交。
+2. **用三张画稿装配。** 睁眼沿用原件。半闭、全闭用固定发际交点、饰件和下颌一次对位，放进同一个脸层格框。各帧沿同一份母版脸轮廓入层，眼眶到脸颊必须有连续、不穿底的肤色和原画明暗。保持发丝轮廓，独立前发在脸上方。若供体把眼角、脸缘或发际改偏，重生成这一帧。禁止用抽出的眼线盖原眼、靠肤色矩形堵洞或用透明度混合两套睫线来过渡。
+3. **替换对应槽并立刻预览。** 从睁眼到半闭、全闭、半闭、回睁，眼区每帧只呈现当前画稿。原睁眼不可从底下透出。若工程已经能切到闭眼槽，直接更新贴图，沿用状态接口。冻结睁眼、半闭和全闭一次，再正常播放一次。看两眼是否各只有一条闭眼线、脸缘和刘海是否跳动、肤色是否闪变。画稿里有洞、残睫线或错位就修画稿；仅合成后才出现则查层序、帧选择与资源版本。
+
+### 生图共用提示
+
+将这一段和下面对应帧的要求一起发给图像编辑模型。先生成画稿，再写或复用装配代码。若工具当前无法参考图编辑，查找已认可的同源画稿并保留最后通过的帧，缺稿就报告具体缺哪一帧。
 
 ```text
-Edit Image 1 only. Keep the exact crop, head direction, jaw, hairline, bangs, accessories, cheek marks, and facial landmark positions. Image 2 informs the expression only. Change the eyes, brows and mouth needed for [expression]. Match the near and far eye corners separately and keep their perspective, iris colors and natural scale. Bangs still cover the original eyelid and eye corner where they overlap. In a blink replace the open eye entirely with a drawn lid, with no double lash or leftover iris. In speech place a small open mouth on the original mouth center. Match the same ordinary skin tone and soft shading as the rest of the face. Return one matching, fully painted head or portrait on real transparency.
+Edit Image 1 in place and return one fully painted portrait in the exact same crop, scale and three-quarter view. Image 2 defines the requested eyelid shape only. If Image 3 is supplied, use it as reference for continuous facial skin and the original shading. Preserve the jaw, cheek outline, nose, brows, mouth, hairline, bang tips, accessories and all non-eye artwork at their original positions. Keep each near and far eye corner in its original place and preserve the perspective difference between the eyes. Repaint both complete eye areas, including all skin newly visible as the eyelids lower. Use the original skin tone, soft shading and tapered lash brushwork. The foreground bangs still cover the original eye corners. Leave the entire visible face opaque and fully painted, including the whole old eye area. Use genuine transparency only where the original contour leaves empty space. No duplicate lashes, cutouts, flat skin patches, or new decorative folds. Return the complete edited portrait.
 ```
 
-拎起可采用星眠的挤眼和闭嘴形态。星云 v2 实际提示中的做法是保留同一裁幅、同一斜向头位和眼中心，近眼比远眼大，画 `> <` 的收尖闭眼及一条细暖棕色的小 `ω` 闭嘴线。生气和害羞按用户指定神态。闭眼、半闭、张嘴和明显状态优先分别出高质量整脸，再用同一组稳定点回到母版。
+**全闭帧**
+
+```text
+Paint the fully closed key of a calm blink. Each eye has one tapered closed eyelid line following the approved reference. Keep the neutral brow and mouth. No visible iris, sclera, open-eye lashes, extra crease or broad eyelid shadow. The far-side line is shorter in the original perspective. Let the lash ends disappear behind the original front bangs where covered.
+```
+
+**半闭帧**
+
+```text
+Paint the halfway key of the same blink. The upper eyelid descends at the original eye corners and covers the upper iris and eye white. The lower eye contour stays near its original position, with only the lower iris and sclera visible. Preserve the iris shape behind the lid. Paint one moving upper lash line and keep the mouth neutral.
+```
+
+其他表情沿用同一输入和固定点，只改表情母版明确变化的眼眉嘴。说话用小口型沿原嘴中线。拎起可参考星眠的挤眼和小闭嘴，星云 v2 的构图保留原斜向头位和近眼宽于远眼的透视。
+
+已跑通的两种结构都共享一个条件，每一帧的可见眼区只能由一套五官画稿负责。整脸来源可复用黑金魔女的画稿思路，逐眼绑定仅在已有干净底板和独立眼稿时沿用星云 v2 的眼睑遮盖方法。返修优先走现有角色的运行入口。[已通过的三帧画稿对照](../examples/star-witch/review/matched-blink-art.jpg) · [黑金魔女实际生图提示词](../examples/star-witch/work/face-repair/闭眼母版提示词.md) · [整脸配准与单帧生成代码](../examples/star-witch/matched_blink.py) · [星云 v2 逐眼运行实现](../examples/star-witch/docs/cases/xingyun-v2/figure.js)
 
 ## 独立坐姿
 
