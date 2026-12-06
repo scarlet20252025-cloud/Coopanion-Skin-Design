@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 *.log
 /review/edge-check-*/
+/examples/*/.venv/
+/examples/*/dist/
+/examples/*/review/edge-check-*/
