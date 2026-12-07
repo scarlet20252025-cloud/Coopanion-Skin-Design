@@ -98,7 +98,7 @@ def validate(folder, ready=False):
     if len(set(ids)) != len(ids) or set(CAPABILITIES) - set(ids):
         raise ValueError('Feature inventory incomplete or duplicated')
     for feature in features:
-        if feature['status'] not in ['todo', 'implemented', 'verified', 'na']:
+        if feature['status'] not in ['todo', 'implemented', 'verified', 'na', 'pending-native']:
             raise ValueError(f"Unknown feature status: {feature['id']}")
         for evidence in feature['evidence']:
             local(folder, evidence)
@@ -106,6 +106,9 @@ def validate(folder, ready=False):
             if feature['status'] == 'na':
                 if not feature['reason']:
                     raise ValueError(f"Explain scope exclusion: {feature['id']}")
+            elif feature['status'] == 'pending-native' and feature['id'] == 'native-import':
+                if not feature['reason'] or not feature['evidence']:
+                    raise ValueError('Record the pending native-import limitation and evidence')
             elif feature['status'] != 'verified' or not all(feature.get(k) for k in ['trigger', 'handler', 'exit', 'evidence']):
                 raise ValueError(f"Feature still incomplete: {feature['id']}")
     names = state['install_files']
@@ -127,7 +130,8 @@ def validate(folder, ready=False):
         actual = {n: digest(local(folder / state['runtime'], n)) for n in names}
         if validation['reviewed_sha256'] != actual:
             raise ValueError('Runtime differs from reviewed fingerprints; review affected changes and record current hashes')
-    print(json.dumps({'id': state['id'], 'features': len(features), 'releaseReady': ready}, ensure_ascii=False))
+    print(json.dumps({'id': state['id'], 'features': len(features), 'releaseReady': ready,
+                      'nativePending': any(f['status'] == 'pending-native' for f in features)}, ensure_ascii=False))
     return state
 
 

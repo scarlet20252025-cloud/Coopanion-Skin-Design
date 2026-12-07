@@ -90,7 +90,7 @@ python tools/project.py init projects/my-pet --id my-pet --master C:/path/to/mas
 1. 在 `project.json` 写 `runtime` 目录、`install_files` 全部运行文件及 `build_commands/preview_command/sandbox_command` 参数数组。沙箱命令必须含 `{pack}` 占位符接收**解压目录**。工厂引用的 JS、PNG、声音、模型、缩略图、许可与引用说明都列入，开发稿留工程。PNG 框、图集与代码依赖另由本角色构建/检查验证。
 2. 按 [安装包契约](INTEGRATION.md#安装包清单与词表) 写 manifest/API/ID/版本/工厂。每一词条都有有限正 `seconds`，保持态也必填；坐睡沿用已验证的 `0.8`、表情 `0.9` 可作起点，其他动作按实际时长。别名按官方语法与全局唯一性，保留已验证中文名称；无需给每条强塞英文多词别名。`lasting`、`about`、`can`、`moves`、`needs` 等按真实能力写。
 3. 缩略图和中英 `name/about` 对应当前角色。人设有外部事实时查官方角色资料与实际来源再写，身体环境说明只声明已实现的动作和外观。许可和作者署名随引用稿一起保留。
-4. `validation.visual/sandbox/native` 填本轮证据的相对路径；未做原生实机时把具体限制写文件再引用，并在交付说明保留。逐项 `verified` 必须有真实触发、实现位置、退出和证据；不适用项填原因。对 `install_files` 的当前文件逐个计算 SHA-256，填 `validation.reviewed_sha256`，使后续改图不会悄悄打入未经复看的文件。
+4. `validation.visual/sandbox/native` 填本轮证据的相对路径；未做原生实机时把具体限制写文件再引用，并在交付说明保留。仅 `native-import` 可写 `pending-native`，同时填 `reason/evidence`，出包记录会明确 `nativePending: true`；其他工程漏项仍必须补完。逐项 `verified` 必须有真实触发、实现位置、退出和证据；不适用项填原因。对 `install_files` 的当前文件逐个计算 SHA-256，填 `validation.reviewed_sha256`，使后续改图不会悄悄打入未经复看的文件。
 
 ```powershell
 python tools/project.py check projects/my-pet --ready

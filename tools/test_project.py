@@ -66,6 +66,17 @@ class ProjectRegression(unittest.TestCase):
         state['validation']['reviewed_sha256'] = {'figure.json': digest(manifest)}
         file.write_text(json.dumps(state), 'utf-8')
         validate(self.project, True)
+        native = next(f for f in state['features'] if f['id'] == 'native-import')
+        native.update(status='pending-native', reason='Fixture has no native desktop')
+        file.write_text(json.dumps(state), 'utf-8')
+        validate(self.project, True)
+        ordinary = state['features'][0]
+        ordinary.update(status='pending-native', reason='Not permitted for ordinary work')
+        file.write_text(json.dumps(state), 'utf-8')
+        with self.assertRaisesRegex(ValueError, 'Feature still incomplete: idle'):
+            validate(self.project, True)
+        ordinary.update(status='verified')
+        file.write_text(json.dumps(state), 'utf-8')
         manifest.write_text('{"changed":true}', 'utf-8')
         with self.assertRaisesRegex(ValueError, 'differs from reviewed fingerprints'):
             validate(self.project, True)

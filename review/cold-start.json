@@ -105,5 +105,10 @@
       ]
     }
   ],
-  "postDocumentationEntryCheck": "14 entry documents and 119 links passed after recording final evidence; runtime/tool code remains the tested source commit."
+  "postDocumentationEntryCheck": "14 entry documents and 119 links passed after recording evidence. Reconstruction and host code match the tested source commit; the pending-native publishing distinction was additionally regression-tested.",
+  "followupProjectTests": {
+    "passed": 5,
+    "nativeImportPendingMayBeRecorded": true,
+    "ordinaryIncompleteWorkCannotUseNativePending": true
+  }
 }
