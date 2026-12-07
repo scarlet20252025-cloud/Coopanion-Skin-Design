@@ -1,0 +1,11 @@
+{
+  "pack": "pack/kai",
+  "remove_outputs": ["parts/", "pack/kai/tex/"],
+  "commands": [
+    ["work/build_gait_layers.py"], ["work/build_coat_layers.py"],
+    ["work/build_standing_arms.py"], ["work/build_portraits.py"],
+    ["work/build_seated_pose.py"], ["work/build_vest_seam.py"],
+    ["work/apply_adopted.py"]
+  ],
+  "package": ["work/package_install.py"]
+}

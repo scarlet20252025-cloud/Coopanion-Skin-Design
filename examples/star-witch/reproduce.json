@@ -1,0 +1,9 @@
+{
+  "pack": "pack/star-witch",
+  "remove_outputs": ["parts/", "pack/star-witch/tex/", "pack/star-witch/model.json"],
+  "commands": [
+    ["assemble_left_arm.py"], ["assemble.py"], ["assemble_expressions.py"],
+    ["review_parts.py"], ["review_portraits.py"], ["package_project.py", "--check"]
+  ],
+  "package": ["package_project.py"]
+}

@@ -1,4 +1,9 @@
 /.venv/
+/node_modules/
+/.cache/
+/projects/*/.venv/
+/projects/*/node_modules/
+/projects/*/dist/
 /dist/
 __pycache__/
 *.pyc

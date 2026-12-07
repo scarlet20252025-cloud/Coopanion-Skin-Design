@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const [playwrightEntry, packDir, upstreamDir] = process.argv.slice(2);
 const { chromium } = await import(playwrightEntry ? pathToFileURL(resolve(playwrightEntry)).href : 'playwright');
 const pack = packDir ? resolve(packDir) : fileURLToPath(new URL('../pack/kai', import.meta.url));
-const upstream = upstreamDir ? resolve(upstreamDir) : fileURLToPath(new URL('../vendor/Coopanion-web', import.meta.url));
+const upstream = upstreamDir ? resolve(upstreamDir) : fileURLToPath(new URL('../../../vendor/Coopanion-0.2.28', import.meta.url));
 const manifest = JSON.parse(await readFile(resolve(pack, 'figure.json'), 'utf8'));
 const mime = { '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
 const enclosingPage = '<!doctype html><meta charset="utf-8"><title>Kai host smoke test</title>';

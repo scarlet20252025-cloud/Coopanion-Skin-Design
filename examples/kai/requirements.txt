@@ -1,0 +1,4 @@
+# Archived image builders; Python 3.14. New drawings come from the image model.
+numpy==2.5.4
+opencv-python-headless==5.0.0.93
+Pillow==13.0.0

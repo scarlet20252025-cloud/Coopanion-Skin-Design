@@ -1,0 +1,13 @@
+{
+  "name": "coopanion-skin-engineering",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "check:repo": "python tools/check_repo.py",
+    "check:kai": "node examples/kai/work/check-host.mjs",
+    "test": "node --test tools/check-manifest.test.mjs",
+    "test:project": "python tools/test_project.py"
+  },
+  "devDependencies": { "playwright": "1.62.1" }
+}

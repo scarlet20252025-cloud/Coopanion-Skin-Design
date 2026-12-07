@@ -1,0 +1,35 @@
+{
+  "reason": "Final adopted pixels include subsequent manual corrections; apply after historical donor assembly. These complete RGBA sources preserve the accepted output.",
+  "files": [
+    {
+      "source": "art-source/adopted-overrides/standing-body.png",
+      "target": "pack/kai/tex/standing-body.png",
+      "sha256": "2c5f011fe1ec58783cccb790738336513456f66446bc5d741fe669573dbb217b"
+    },
+    {
+      "source": "art-source/adopted-overrides/gait-leg-near.png",
+      "target": "pack/kai/tex/gait-leg-near.png",
+      "sha256": "65c0c67e458cdb2ac805d9f7884e89f43615ad440fb8b0be971f90d27ac2772a"
+    },
+    {
+      "source": "art-source/adopted-overrides/standing-lapel.png",
+      "target": "pack/kai/tex/standing-lapel.png",
+      "sha256": "fa24f939e4dffdf86a80c91540ef2f14b6130f411a6fc842f418b58b2002bbfe"
+    },
+    {
+      "source": "art-source/adopted-overrides/standing-arm-near.png",
+      "target": "pack/kai/tex/standing-arm-near.png",
+      "sha256": "c40b26aa33cc1e411d8842865f72fd094d0431a8f52c0b57b4765f891ffcd79a"
+    },
+    {
+      "source": "art-source/adopted-overrides/standing-arm-far.png",
+      "target": "pack/kai/tex/standing-arm-far.png",
+      "sha256": "109e85bc173806bc2500e0e4656259ce02b8eec01c40b2dca8a707aac4017e5e"
+    },
+    {
+      "source": "art-source/adopted-overrides/costume-portraits-v2.png",
+      "target": "pack/kai/tex/costume-portraits-v2.png",
+      "sha256": "606c3c327a0755541aa627b95fb261f5f276def89ee6fd554ac465412512498d"
+    }
+  ]
+}

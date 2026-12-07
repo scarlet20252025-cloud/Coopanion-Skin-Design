@@ -2,6 +2,8 @@
 
 此目录保存 Asryto 的黑金魔女 Coopanion 形象，可用归档画稿复现。同目录的脚本、素材和参数对应此版本。预览用 manifest 2 与 API 2。
 
+无记忆新对话从 [仓库入口](https://github.com/scarlet20252025-cloud/Coopanion-Skin-Design/blob/main/START_HERE.md) 开始。只重建本案例时，在仓库根运行 `python tools/reproduce.py star-witch`；它在新目录删除生成件后重建并逐像素比较运行贴图，再出包。历史局部坐标只适用本案例。
+
 ## 预览
 
 在当前案例目录使用 Node.js 24，无需安装 npm 依赖。

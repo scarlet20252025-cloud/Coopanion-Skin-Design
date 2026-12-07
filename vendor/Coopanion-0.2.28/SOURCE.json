@@ -1,0 +1,23 @@
+{
+  "project": "https://github.com/Pal-AI-Lab/Coopanion",
+  "source": "Coopanion 0.2.28 installed application, unmodified web subset; not the desktop application",
+  "license": "AGPL-3.0",
+  "files": {
+    "figure-frame.js": "745ff03a4b93bfd014d27e4602ebfa806e17ed283cc6ddc5b96eb5ad8c37c31c",
+    "i18n.js": "f885012064a87e15b42f159012b1b66bf0a53f6140b509d5be3559718bda28d0",
+    "LICENSE": "2a39b11c2934a81bff40f9f7af03b25939d44f6907028c3359d729f259c85968",
+    "i18n/de.js": "fa15d37686c30f3bba99ddcdbdcf852b23f256d009ea6b5320f405be54574ec6",
+    "i18n/en.js": "06a0aa6ea69d7739333f28f6ff28505b20fecf0c44986d096d5cef4300061d32",
+    "i18n/es-419.js": "3b76de8a0aae75aeadfbb26b00d92108fc5ccd234675b98b9e9e5c6976727c52",
+    "i18n/fr.js": "fd07ca8c60dfe6c4413731ef44ab7c2ce32b6648106c7efd3179852f49c1dd29",
+    "i18n/it.js": "b77cdb1bd3f149cee78c12f768766f64694c277c745267c090b09cb8c9399a70",
+    "i18n/ja.js": "0f0d94104b206c04c3c611db7612bf3d6c959cef0f5b1004ad93f8e0fd22e7a1",
+    "i18n/ko.js": "ec208d6f743a851b701edb5cffd6b72714de2b5eaab2efc90d9821d70f164a65",
+    "i18n/pt-BR.js": "8c6f5a3a1b7c263d14e092f75f8b200913754d6234c37c29f7ddd7d3edbad4f2",
+    "i18n/ru.js": "4730d7c2d91a08d4124fe80f45a3db9b6cf2c680abb31431b5cf2f41b3939972",
+    "i18n/zh-Hant.js": "68a6da7a6c49b16206fcdc7ad7f35461468df9eaf3b52eb6b01cdc2ba4619cb0",
+    "i18n/zh.js": "4670804b80c7a2fd641cc420bc95c739089c9d5dd97ba2d554a93354fab2a2a9",
+    "kit/body.js": "a58caf92f93dfd5d5166fb2c01d6fcdf6955057c2431727e1613965de835d303",
+    "kit/rig.js": "9751ad311707423a0899c4f45a412d1496173fda7c0a1c694546125c4f6ad00b"
+  }
+}

@@ -26,6 +26,8 @@
 
 ## 安装包清单与词表
 
+仓库已保存上述官方提交的原始 `packs.ts/script.ts`、来源及指纹，并提供 [可直接运行的读取器](../tools/check-manifest.mjs)：`node tools/check-manifest.mjs <运行目录或安装ZIP>`。它执行官方 `readManifest/scanPacks`，仅适配文件读取与报错文案，无需作者电脑或临时下载。Node.js 24 可直接去除 TypeScript 类型。帧沙箱的运行组件另有 [Coopanion 0.2.28 快照](../vendor/Coopanion-0.2.28/SOURCE.json)，两者版本来源分别记录；目标版本不同须另行核对。
+
 凯伊 0.2.1 曾通过帧沙箱，却在用户的装扮页提示形象包没加载。帧沙箱测试直接把入口与模型传给 iframe，跳过了扫描目录和校验 `figure.json` 的步骤。解压成品时，先让目标版本的 `readManifest` 或 `scanPacks` 实际读取临时形象目录，检查是否选中正确 ID、是否有问题记录，再做正常加载与报文回归。使用的是哪个 Coopanion 版本或源码提交也写入交付记录。
 
 | 字段 | 打包前检查 |
@@ -38,6 +40,8 @@
 [官方词表读取器](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/src/packs.ts#L225-L253) · [对白动作词解析](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/src/script.ts#L42-L97) · [鲸鱼娘正式清单](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/web/whale/figure.json)
 
 复用既有角色前先看[往期发布复查](CORRECTIONS.md#往期发布复查)。多个动作的 ID 即使不同，别名冲突仍会导致整包被拒收。
+
+无角色专用驱动时先用 `node tools/check-frame.mjs <解压目录>` 检查加载、全部声明词条与出帧。此命令仅做通用冒烟，头部、拖停、挣扎与释放等行为仍由本角色驱动和画面验收覆盖。Kit 的 `layout.y` 只在自由地面启用时出现；通用测试读取必有的 `layout.x/box`，并在 `y` 存在时检查有限值，避免把合法的省略当作坐标故障。
 
 ## 沙箱之后的原生核对
 

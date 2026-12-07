@@ -1,0 +1,16 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.txt text eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+/tools/upstream/** -text
+/vendor/Coopanion-0.2.28/** -text
+/tools/upstream/LICENSE -whitespace
+/vendor/Coopanion-0.2.28/LICENSE -whitespace

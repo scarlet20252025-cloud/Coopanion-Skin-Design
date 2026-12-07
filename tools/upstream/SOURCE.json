@@ -1,0 +1,10 @@
+{
+  "packs.ts": {
+    "upstream": "https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/src/packs.ts",
+    "sha256": "4922040d5175b74a353b4ac122e0aa15e3796ea42f498ad23ab8b9992c5aed4c"
+  },
+  "script.ts": {
+    "upstream": "https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/src/script.ts",
+    "sha256": "1035004e4c6e99730d316d6d27b4b9f52a16bcd152986fffb34e357d3d76d152"
+  }
+}

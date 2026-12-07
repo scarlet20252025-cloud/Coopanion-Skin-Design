@@ -1,0 +1,17 @@
+{
+  "source": "art-source/master-user-transparent.png",
+  "canvas": [
+    1312,
+    1360
+  ],
+  "content_bbox": [
+    213,
+    114,
+    1013,
+    1264
+  ],
+  "feet_y": 1264,
+  "centre_x": 613.0,
+  "shift_y": 100,
+  "rule": "canvas extended only; no character pixel resampled"
+}

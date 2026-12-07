@@ -96,7 +96,7 @@ def runtime_files(manifest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=PROJECT.parent / "delivery")
+    parser.add_argument("--out", type=Path, default=PROJECT / "dist")
     options = parser.parse_args()
     manifest = load_manifest()
     files = runtime_files(manifest)
