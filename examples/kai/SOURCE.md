@@ -1,6 +1,6 @@
 # 凯伊采用输入与来源
 
-本目录由当前本地 kai-01 工程提取，保留当前采用稿与实际调用提示词，未重新生图。
+本目录最初由本地 kai-01 工程提取，保留采用稿与实际调用提示词。2026-12-07 按用户要求另用内置 imagegen 重画眩晕站、坐完整头稿，来源与实际提示词在 `work/dizzy-redo/prompts.md`，最后装配顺序在 `reproduce.json`。
 
 - `art-source/master.png`：当前 1312×1360 工作母版；`master-user-transparent.png` 为用户透明原件。
 - `work/master-lock.json`：原画布扩展记录。历史锁记录原始坐标；最终关节以 `pack/kai/model.json` 为准。

@@ -1,0 +1,39 @@
+{
+  "standing": {
+    "speech": "0",
+    "portrait": "dizzy",
+    "pose": "standing",
+    "headPose": "0.00,0.00,0.00",
+    "arms": "rest",
+    "hairSway": "0.00",
+    "gesture": "",
+    "holdReaction": "false",
+    "gaze": "",
+    "headRig": "false"
+  },
+  "seated": {
+    "speech": "0",
+    "portrait": "dizzy",
+    "pose": "seated",
+    "headPose": "0.00,0.00,0.00",
+    "arms": "rest",
+    "hairSway": "0",
+    "gesture": "",
+    "holdReaction": "false",
+    "gaze": "",
+    "headRig": "false"
+  },
+  "recovered": {
+    "speech": "0",
+    "portrait": "closed",
+    "pose": "standing",
+    "headPose": "0.00,0.00,0.00",
+    "arms": "rest",
+    "hairSway": "0.00",
+    "gesture": "",
+    "holdReaction": "false",
+    "gaze": "",
+    "headRig": "false"
+  },
+  "errors": []
+}

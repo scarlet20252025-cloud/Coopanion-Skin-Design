@@ -1,21 +1,54 @@
 {
   "id": "kai-01",
-  "version": "0.2.3",
-  "file": "凯伊-0.2.3.zip",
-  "sha256": "f1b5b0272195db2b735bfcadc0cad32f9cd36177d7d4307c86358d45d4d474a0",
+  "version": "0.2.4",
+  "file": "凯伊-0.2.4.zip",
+  "sha256": "bcf82112aabbf69652251030658b070aaeae22fbdd0f650dd0f3c56a1f5e58f1",
+  "previousVersion": "0.2.3",
+  "date": "2026-12-07",
   "hostVersion": "0.2.28",
   "manifestScannerCommit": "8d3b478fcd37d735608e2a9b12a36ce1762636e2",
+  "runtimeFiles": 19,
+  "runtimeSha256": {
+    "figure.json": "84f99729a49c10a7f3cf855360404f677cf97899d068249fd8ca15d22ad99557",
+    "model.json": "02f809b4fd42af3470e048d01cb1092833e5fc6accb2caaf48335947a8120a41",
+    "figure.js": "680b973f15517c75a2d0f72230dfe6d827a354e5c26141f9655c0cbe346328e4",
+    "effects.js": "ec97f488992bdf732d373e32e2339c7e11f615eba8f400ddd2920358b05c8086",
+    "face-motion.js": "7be941c0f1bc38e7b4af9abbc920e775e67bb2303572ad874aa55806c21c9041",
+    "head-gestures.js": "4058a59bd3867a21199cd6f6e1a20b5af27a0828837135e21da79f61df100c35",
+    "thumb.png": "b7f1d5834adda3581f4492b0fd50e25579212bdecb6a655e87623f3cd8c76b84",
+    "tex/standing-body.png": "2c5f011fe1ec58783cccb790738336513456f66446bc5d741fe669573dbb217b",
+    "tex/gait-leg-far.png": "b62c3f276a26a527aced3e8b4ba8e0c7cb8f98aadbac0698be447dc22aaee498",
+    "tex/gait-leg-near.png": "65c0c67e458cdb2ac805d9f7884e89f43615ad440fb8b0be971f90d27ac2772a",
+    "tex/costume-skirt.png": "8774f33d8ec9ba26a29bbbed57d733e3d018a226fbbd6b05cf5c1dde7d614164",
+    "tex/standing-coat.png": "6adce0c65cf56b4c5666b559208daaae8fc6d4aed7597b16124c1176af8c82dc",
+    "tex/standing-lapel.png": "fa24f939e4dffdf86a80c91540ef2f14b6130f411a6fc842f418b58b2002bbfe",
+    "tex/standing-arm-near.png": "c40b26aa33cc1e411d8842865f72fd094d0431a8f52c0b57b4765f891ffcd79a",
+    "tex/standing-arm-far.png": "109e85bc173806bc2500e0e4656259ce02b8eec01c40b2dca8a707aac4017e5e",
+    "tex/costume-portraits-v2.png": "ccaf1d1df74bc651dd8dafa424f2f4e43c86c05e24c3f5a7ede841abd19bb021",
+    "tex/standing-vest-repair.png": "b45fefd2e6596e6a63397c23bf70ec6455f74587c6c1c0825729c4e9f1fd0521",
+    "tex/seat-head-v2.png": "c10e94e76b280f210af0a7954f4de7ea714a091da322e0fc144967e8fcf374ec",
+    "tex/seat-body.png": "e6fdf34805c52ac98f6c67f03877802845f61ac24641f03407daec77432b4ffa"
+  },
+  "changes": [
+    "image-model-redrawn-standing-dizziness-slot-8",
+    "image-model-redrawn-seated-dizziness-slot-8",
+    "unchanged-other-expression-slots-and-alpha"
+  ],
   "checks": [
-    "unpacked-directory-scan",
-    "runtime-matches-preview",
+    "official-readManifest",
+    "official-scanPacks",
+    "zip-matches-actual-preview-all-19-files",
+    "unpacked-api-2-host-regression-37-words",
+    "dizziness-seated-and-return-to-standing",
+    "speech-gaze-head-gestures",
     "rapid-swing-extremes",
     "reverse-drag",
     "paused-release",
     "throw-both-directions",
-    "pointer-cancel"
+    "pointer-cancel",
+    "display-handoff",
+    "crash-recovery",
+    "roaming"
   ],
-  "endpointFrozenFrames": {
-    "before": 12,
-    "after": 0
-  }
+  "nativeImportNewlyTested": false
 }

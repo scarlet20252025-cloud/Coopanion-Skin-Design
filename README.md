@@ -15,6 +15,6 @@
 
 黑金魔女 0.1.2 的素材、运行代码和复现命令位于 [发布案例](examples/star-witch/README.md)。
 
-[凯伊 0.2.3 工程档案](examples/kai/README.md)保存采用母版、生成供体、实际提示词、后续手修源、构建脚本、运行源码与末端连续性证据。
+[凯伊 0.2.4 工程档案](examples/kai/README.md)保存采用母版、生成供体、实际提示词、后续手修源、构建脚本、运行源码与末端连续性证据。
 
 [本轮冷重建记录](review/cold-start.md) · [官方清单验证工具](tools/check-manifest.mjs) · [新工程初始化与打包工具](tools/project.py)

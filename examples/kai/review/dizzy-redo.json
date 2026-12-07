@@ -1,0 +1,16 @@
+{
+  "costume-portraits-v2.png": {
+    "changedSlots": [
+      8
+    ],
+    "allOtherSlotsExact": true,
+    "alphaExact": true
+  },
+  "seat-head-v2.png": {
+    "changedSlots": [
+      8
+    ],
+    "allOtherSlotsExact": true,
+    "alphaExact": true
+  }
+}

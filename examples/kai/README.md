@@ -1,4 +1,6 @@
-# 凯伊 0.2.3 工程档案
+# 凯伊 0.2.4 工程档案
+
+0.2.4 含 2026-12-07 的眩晕脸修订：[站姿](review/dizzy-redo-standing.png)、[实际坐姿动作](review/dizzy-redo-seated.png)、[生图原件与提示词](work/dizzy-redo/prompts.md)。安装包从当前预览素材生成，发布指纹见 release.json。
 
 新角色从 [仓库入口](../../START_HERE.md) 开始。本目录保存当前采用版的完整构建输入；用户对美术和拼接的批评保留在 [返工经验](../../drawing/CORRECTIONS.md#凯伊复盘)。冷重建通过说明当前采用版本可被恢复。
 
@@ -31,10 +33,10 @@ npm run check:kai
 python work/package_install.py
 ```
 
-输出 `dist/凯伊-0.2.3.zip` 与 SHA-256。回仓库根检查成品：
+输出 `dist/凯伊-0.2.4.zip` 与 SHA-256。回仓库根检查成品：
 
 ```powershell
-node tools/check-manifest.mjs examples/kai/dist/凯伊-0.2.3.zip
+node tools/check-manifest.mjs examples/kai/dist/凯伊-0.2.4.zip
 ```
 
 最终 ZIP 解压目录用 `node examples/kai/work/check-host.mjs "" "<解压目录>"` 跑帧沙箱。空的第一个参数使用已安装的 Playwright，第二个指定解压目录，第三个可显式传入目标 Coopanion 的 `web` 目录。原生应用导入另按目标版本实际核对。
@@ -43,4 +45,4 @@ node tools/check-manifest.mjs examples/kai/dist/凯伊-0.2.3.zip
 
 ## 交互修订证据
 
-提起复用站姿，宿主整体倾斜、肩髋轴挣扎、松手与落地连续交接。0.2.3 移除整身角度 ±42° 硬限位；同轨迹连续截平从 12 帧变为 0。[之前的数据](review/endpoint-before.json)、[之后的数据](review/endpoint-trace.json)、[姿势对照](review/kai-drag-compare.png)。上轮发布容器指纹见 [release.json](release.json)，重新打包的 ZIP 元数据可不同，运行文件须相同。
+提起复用站姿，宿主整体倾斜、肩髋轴挣扎、松手与落地连续交接。0.2.3 移除整身角度 ±42° 硬限位；同轨迹连续截平从 12 帧变为 0。[之前的数据](review/endpoint-before.json)、[之后的数据](review/endpoint-trace.json)、[姿势对照](review/kai-drag-compare.png)。当前发布容器指纹见 [release.json](release.json)，重新打包的 ZIP 元数据可不同，运行文件须相同。

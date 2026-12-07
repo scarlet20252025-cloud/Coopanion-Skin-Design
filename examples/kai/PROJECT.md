@@ -1,5 +1,7 @@
 # 凯伊当前工程入口
 
+2026-12-07 眩晕表情预览修订：站坐第 8 格分别采用原位整头生图稿，装配末尾执行 `work/build_dizzy_redo.py`。[实际提示词与来源](work/dizzy-redo/prompts.md)、[站姿成稿](work/dizzy-redo/dizzy-adopted-standing.png)、[坐姿成稿](work/dizzy-redo/dizzy-adopted-seated.png)。只更新眩晕格，其他格与原透明轮廓逐像素保持；实际网页已检查站、坐和恢复。已从当前预览素材打包 0.2.4，安装包及校验记录见 release.json。
+
 母版画布：1312×1360。近远侧按画面坐标；精确关节见 [model.json](pack/kai/model.json)。实际绘制顺序由 figure.js 的绘制函数决定，model.layers 是资源枚举。
 
 ## 当前运行素材
