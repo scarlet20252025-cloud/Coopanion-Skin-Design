@@ -24,6 +24,19 @@
 | 配合宿主工作的状态 | 用报文触发 `talk`、倾听、点醒、目标走路与取消。走路应上报到达或中断。自主活动要在聊天打开时暂停，关闭后恢复。抓起跨屏时先改 `bounds`，再走 `shift`，随后用 `drop` 模拟另一屏松手。角色自存的指针采样坐标也同步平移，避免凭空多出一个甩动。硬落地走实际撞击事件验证眩晕恢复。将这些沙箱结果与原生应用、物理多屏和 DPI 的实机结果分别描述。 |
 | 双语环境提示词 | `about` 作为身体描述接入官方环境提示。词表按当前身体实际支持的 `vocab` 渲染，校验 ID、名称、时长和保持态，也要分别实触发 `pet_act` 与对白中的动作标记。角色语言长版留在工程，确认实际出现在清单、宿主配置或相应提示模板。官方模板见[ENV_PROMPT.md](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/src/ENV_PROMPT.md)。 |
 
+## 安装包清单与词表
+
+凯伊 0.2.1 曾通过帧沙箱，却在用户的装扮页提示形象包没加载。帧沙箱测试直接把入口与模型传给 iframe，跳过了扫描目录和校验 `figure.json` 的步骤。解压成品时，先让目标版本的 `readManifest` 或 `scanPacks` 实际读取临时形象目录，检查是否选中正确 ID、是否有问题记录，再做正常加载与报文回归。使用的是哪个 Coopanion 版本或源码提交也写入交付记录。
+
+| 字段 | 打包前检查 |
+| --- | --- |
+| `vocab[].seconds` | 每项必填有限正数，动作、表情和 `lasting: true` 的保持动作都要填。凯伊的坐、睡采用官方的 `0.8` 并保留到下个动作，19 个表情填 `0.9`。已验证的其他动作时长按动作本身保留。 |
+| `vocab[].names` | 官方读取器将每种语言的别名逐项读取。使用非空数组中的非空短词，长度以 32 个 UTF-16 单元为上限。别名中禁止空白、`,，、【】<>＜＞` 等分隔字符。词 ID 与所有语言的别名共用去重范围。多词英文 `Look around`、`Turn around` 因为空格会被拒收。当前官方源码接受合规的英文短词。 |
+| 兼容词表 | 目标版本不明或用户已经验证某组词可加载时，内置动作按官方同 ID 的 `names.zh` 发布。凯伊 0.2.2 的 37 项照官方鲸鱼娘的中文别名。双语名称和完整说明照常保留在形象的 `name`、`about` 与词条的 `about`。校验中文别名和词 ID 可被 `pet_act`、`pet_say` 解析。 |
+| 根目录与模型 | `figure.json` 与它引用的入口、模型、缩略图和素材一起从最终包扫描。模型 JSON 的结构由本包工厂读取，按本包坐标和图层校验。凯伊使用 `canvas`、`unit` 和自己的锚点，与官方鲸鱼娘的模型结构可以不同。 |
+
+[官方词表读取器](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/src/packs.ts#L225-L253) · [对白动作词解析](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/src/script.ts#L42-L97) · [鲸鱼娘正式清单](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/web/whale/figure.json)
+
 ## 沙箱之后的原生核对
 
 使用目标 Coopanion 版本的「装扮 → 导入」从最终 ZIP 载入，再从装扮选择角色，验证缩略图、真实透明窗口、双语词条和选中后是否显示正确身体。测试新版覆盖旧包时检查同一 ID 的扫描结果、选中状态和重启后的恢复。网页、单独的帧沙箱和正式导入各记其验证结果。
