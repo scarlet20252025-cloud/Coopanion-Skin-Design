@@ -1,13 +1,12 @@
 """Check expression seams against the aligned painting and original pose."""
 
 import json
-import re
-from collections import Counter
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 from assemble import ROOT, load
+from package_project import verify_vocabulary
 from repair_eye_art import complexion, expression_palette, match_complexion, register_mood
 
 
@@ -18,11 +17,7 @@ REVIEW = ROOT/"review"
 def main():
     model = json.loads((PACK/"model.json").read_text(encoding="utf8"))
     manifest = json.loads((PACK/"figure.json").read_text(encoding="utf8"))
-    vocabulary = Counter(name for word in manifest["vocab"]
-                         for name in [word["id"],*sum(word["names"].values(),[])])
-    assert max(vocabulary.values()) == 1
-    assert all(not re.search(r"[,，、\s【】<>＜＞]",n) for n in vocabulary)
-    assert all(word["seconds"] > 0 for word in manifest["vocab"])
+    verify_vocabulary(manifest.get("vocab"))
 
     parts = model["parts"]
     for name in ("moodPortrait","talkPortrait","blinkFace","winkFace"):

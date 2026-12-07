@@ -76,4 +76,6 @@ ImageGen 输入为母版和上一版独立发束。要求重绘金箍以上完�
 
 使用内置 ImageGen，输入 `expression-reference.png` 和星眠的 `face_drag.png`。生成供体保存为 `face-expression-dragged.png`，用 `prepare_drag_face.py` 将三块独立的眼嘴像素配准到星云的表情图集。
 
+这段是当时的制作记录，供体和 `prepare_drag_face.py` 未纳入本目录。可沿用参考图分工与原位眼嘴要求。既有原位整脸则直接替换对应格，三块局部五官的做法只适用于已有干净脸底和独立五官的结构。
+
 > Edit first image only. Exact same crop, same 45-degree screen-right head posture, same jaw, bangs, all hair/ornaments and positions. Give this chibi the gently startled lifted-by-the-scruff expression in image 2: replace both open eyes with clean softly tapered (> <) warm-brown squeezed anime lids in the original eye centers, near one noticeably larger than far one. Round the tiny inner turns gently. Completely remove irises, white of eyes, and old eyelid crease. Replace little smile with a soft tiny closed cat-like omega (ω) mouth, shaped like a shallow double U with rounded central rise, single thin warm brown stroke; no opening, no tongue, no pout, no deep V. Subtle original blush at most. Do not change existing eyebrows, skin color, hair, light, contours, jewelry, or scale. One image, no extra sweat/marks, no text. This is a raster expression donor: the input framing and feature centers must exactly match. Match the first image colors and linework, use second image only for eye/mouth expression.

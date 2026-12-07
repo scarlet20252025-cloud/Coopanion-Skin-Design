@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path, PurePosixPath
 from shutil import copy2
+from sys import float_info
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from PIL import Image, ImageChops
@@ -13,6 +14,9 @@ from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parent
 RUNTIME = ROOT / "pack" / "star-witch"
+WORD_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,31}")
+NAME_BREAK = re.compile(r"[,，、\s\ufeff【】<>＜＞]")
+INLINE_TAG_MAX = 32
 EXAMPLE_FILES = {
     "angry-seam-before.png", "angry-seam-compare.jpg", "blink-atlases.png",
     "body-unified-source.png", "complexion-compare.jpg", "eye-registration.json",
@@ -51,12 +55,44 @@ def local_path(folder, name):
     return file
 
 
+def verify_vocabulary(words):
+    if not isinstance(words, list):
+        raise ValueError("vocab must be an array")
+    taken = set()
+    for word in words:
+        word_id = word.get("id") if isinstance(word, dict) else None
+        if not isinstance(word_id, str) or not WORD_ID.fullmatch(word_id):
+            raise ValueError(f"Invalid vocab id: {word_id!r}")
+        if word.get("kind") not in ("motion", "expression"):
+            raise ValueError(f"vocab.{word_id}.kind must be motion or expression")
+        seconds = word.get("seconds")
+        if type(seconds) not in (int, float) or not 0 < seconds <= float_info.max:
+            raise ValueError(f"vocab.{word_id}.seconds must be a finite positive number")
+        names = word.get("names", {})
+        if not isinstance(names, dict):
+            raise ValueError(f"vocab.{word_id}.names must map languages to alias arrays")
+        aliases = [word_id]
+        for language, localized in names.items():
+            if not isinstance(localized, list):
+                raise ValueError(f"vocab.{word_id}.names.{language} must be an array")
+            for name in localized:
+                if (not isinstance(name, str) or not name or NAME_BREAK.search(name)
+                        or len(name.encode("utf-16-le", errors="surrogatepass")) // 2 > INLINE_TAG_MAX):
+                    raise ValueError(f"vocab.{word_id}.names.{language} has an invalid alias: {name!r}")
+                aliases.append(name)
+        for name in aliases:
+            if name in taken:
+                raise ValueError(f"vocab.{word_id} duplicates an id or alias: {name!r}")
+            taken.add(name)
+
+
 def runtime_files():
     manifest = json.loads((RUNTIME / "figure.json").read_text(encoding="utf-8"))
     if (manifest["manifest"], manifest["api"], manifest["id"]) != (2, 2, "star-witch"):
         raise ValueError("Unexpected manifest, API or character ID")
     if not re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]):
         raise ValueError("Expected a numeric three-part version")
+    verify_vocabulary(manifest.get("vocab"))
     model = json.loads(local_path(RUNTIME, manifest["model"]).read_text(encoding="utf-8"))
     if model["canvas"] != [1163, 1352]:
         raise ValueError("The model is not on the locked master canvas")

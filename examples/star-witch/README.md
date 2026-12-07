@@ -27,6 +27,6 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -X utf8 package_project.py --check
 ```
 
-当明确要出包时运行 `python -X utf8 package_project.py`。两个 ZIP 位于 `dist/`。导入包在 Coopanion「装扮 → 导入」打开，工程包可用上述命令重新构建。浏览器回放使用 `node .\qa_preview.mjs`，按实际环境可设置 `WITCH_EDGE` 和 `WITCH_PREVIEW`。[环境提示词](docs/环境提示词.md)
+当明确要出包时运行 `python -X utf8 package_project.py`。两个 ZIP 位于 `dist/`。打包脚本同时检查词 ID、别名和时长。新出包后用目标版本的官方读取器扫描解压目录，再从 Coopanion「装扮 → 导入」核对实机。工程包可用上述命令重新构建。浏览器回放使用 `node .\qa_preview.mjs`，按实际环境可设置 `WITCH_EDGE` 和 `WITCH_PREVIEW`。[环境提示词](docs/环境提示词.md)
 
 [上游项目](https://github.com/Pal-AI-Lab/Coopanion) · [快照说明](vendor/Coopanion-web/SOURCE.txt) · [许可证](LICENSE)
