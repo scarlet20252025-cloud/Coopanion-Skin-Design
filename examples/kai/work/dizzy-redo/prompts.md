@@ -24,4 +24,3 @@ Edit Image 1 in place: it is the approved seated Kai head sprite on a 930 x 720 
 ## 装配
 
 固定配准在 `registration.json`，只装配第 8 格，使用各姿势自身完整生成稿。保留其余格、原有透明轮廓及用户发缘修正。站坐采用稿分别为 `dizzy-adopted-standing.png`、`dizzy-adopted-seated.png`。重建末尾执行 `work/build_dizzy_redo.py`。首次从站姿向坐姿迁移表情差分产生眉线白边，已撤下；采用坐姿原位生图稿直接装配，未将该失败迁移作为生产步骤。
-
