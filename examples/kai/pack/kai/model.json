@@ -1,0 +1,154 @@
+{
+  "canvas": [
+    1312,
+    1360
+  ],
+  "unit": 0.188,
+  "pivot": [
+    613,
+    1258
+  ],
+  "parts": {
+    "standing_body": {
+      "file": "tex/standing-body.png",
+      "box": [0, 670, 1312, 508]
+    },
+    "leg_far": {
+      "file": "tex/gait-leg-far.png",
+      "box": [
+        680,
+        985,
+        132,
+        270
+      ]
+    },
+    "leg_near": {
+      "file": "tex/gait-leg-near.png",
+      "box": [
+        550,
+        985,
+        166,
+        277
+      ]
+    },
+    "standing_coat": {
+      "file": "tex/standing-coat.png",
+      "box": [440, 665, 472, 467]
+    },
+    "standing_lapel": {
+      "file": "tex/standing-lapel.png",
+      "box": [490, 668, 357, 207]
+    },
+    "vest_seams": {
+      "file": "tex/standing-vest-repair.png",
+      "box": [620, 750, 160, 255]
+    },
+    "costume_skirt": {
+      "file": "tex/costume-skirt.png",
+      "box": [626, 906, 175, 99]
+    },
+    "arm_near": {
+      "file": "tex/standing-arm-near.png",
+      "box": [449, 675, 222, 320]
+    },
+    "arm_far": {
+      "file": "tex/standing-arm-far.png",
+      "box": [728, 680, 194, 306]
+    },
+    "portraits": {
+      "file": "tex/costume-portraits-v2.png",
+      "box": [
+        275,
+        100,
+        700,
+        704
+      ],
+      "columns": 4
+    },
+    "seat_head": {
+      "file": "tex/seat-head-v2.png",
+      "box": [138, 138, 930, 720],
+      "columns": 4
+    },
+    "seat_body": {
+      "file": "tex/seat-body.png",
+      "box": [138, 858, 930, 502]
+    }
+  },
+  "layers": [
+    "standing_body",
+    "leg_far",
+    "leg_near",
+    "costume_skirt",
+    "standing_coat",
+    "standing_lapel",
+    "arm_near",
+    "arm_far",
+    "portraits",
+    "vest_seams",
+    "seat_head",
+    "seat_body"
+  ],
+  "joints": {
+    "neck": [
+      680,
+      755
+    ],
+    "seatedNeck": [680, 826],
+    "leftShoulder": [
+      566,
+      754
+    ],
+    "rightShoulder": [
+      799,
+      760
+    ],
+    "leftPalm": [500, 959],
+    "rightPalm": [876, 954],
+    "leftLeg": [
+      663,
+      992
+    ],
+    "rightLeg": [
+      742,
+      992
+    ],
+    "leftSole": [630, 1255],
+    "rightSole": [762, 1248],
+    "mouth": [
+      700,
+      710
+    ]
+  },
+  "ground": [
+    613,
+    1258
+  ],
+  "farArmOcclusion": [
+    [642, 694], [688, 675], [730, 683], [764, 714], [772, 758],
+    [777, 831], [795, 913], [788, 932], [747, 941], [655, 935],
+    [625, 921], [640, 869], [648, 815], [647, 766]
+  ],
+  "tearOrigins": {
+    "standing": [[642, 605], [856, 598]],
+    "seated": [[637, 663], [840, 655]]
+  },
+  "faceMotion": {
+    "standing": {
+      "box": [560, 485, 355, 218],
+      "mouthBox": [751, 628, 64, 42],
+      "features": [[688, 577, 48, 37, 7.2, 5.3], [835, 568, 24, 34, 3.7, 3.2], [782, 649, 30, 19, 4.0, 2.8]]
+    },
+    "seated": {
+      "box": [554, 542, 355, 218],
+      "mouthBox": [739, 688, 64, 42],
+      "features": [[679, 636, 46, 35, 6.5, 4.8], [819, 627, 23, 32, 3.4, 3.0], [771, 704, 29, 18, 3.7, 2.6]]
+    }
+  },
+  "view": [
+    0,
+    0,
+    1312,
+    1360
+  ]
+}

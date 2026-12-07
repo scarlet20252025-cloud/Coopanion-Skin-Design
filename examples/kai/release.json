@@ -1,0 +1,21 @@
+{
+  "id": "kai-01",
+  "version": "0.2.3",
+  "file": "凯伊-0.2.3.zip",
+  "sha256": "f1b5b0272195db2b735bfcadc0cad32f9cd36177d7d4307c86358d45d4d474a0",
+  "hostVersion": "0.2.28",
+  "manifestScannerCommit": "8d3b478fcd37d735608e2a9b12a36ce1762636e2",
+  "checks": [
+    "unpacked-directory-scan",
+    "runtime-matches-preview",
+    "rapid-swing-extremes",
+    "reverse-drag",
+    "paused-release",
+    "throw-both-directions",
+    "pointer-cancel"
+  ],
+  "endpointFrozenFrames": {
+    "before": 12,
+    "after": 0
+  }
+}
