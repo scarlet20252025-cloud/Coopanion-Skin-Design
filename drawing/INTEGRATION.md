@@ -1,6 +1,19 @@
 # 角色功能与宿主接入
 
-续做先从已验收范本的运行代码和宿主入口列功能，再到当前角色查实现。预览按钮常只覆盖显眼动作，不能作为项目范围清单。把每项记为已实现、有入口但欠绑定、完全未接、待实机或不适用，并指出对应源码或缺少的环节。优先完成与当前造型和交互确实有关的空白。
+开工或续做先从用户要求、已验收范本和官方宿主契约列功能。每项记下「触发入口 → 用哪张图或何种变换 → 完成、取消或恢复」。区分完全未接、有入口但画面没接、画面已接但缺验证和不适用。预览已有的按钮只用来找到实现。首轮优先接原本空白的功能。
+
+## 官方参考
+
+对照 Coopanion 官方提交 `8d3b478fcd37d735608e2a9b12a36ce1762636e2`。这些链接用于读取契约和结构，角色图稿、锚点与验收效果仍以各项目母版为准。
+
+| 从哪里查 | 直接应用 |
+| --- | --- |
+| [鲸鱼娘制作项目](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/examples/whale/README.md#贴图来源) | 先定完整母版，再做去件补底。原图已经画好的可见笔触直接用，编辑图只交付原遮挡下需要补的部分。官方这里也用了配准和选区，日常工程先做干净的整件，配准只为对齐，选区只为隔离归属。 |
+| [鲸鱼娘分件、枢轴和动作](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/web/whale/figure.js)、[模型坐标](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/web/whale/model.json)、[Kit 变形器](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/web/kit/rig.js) | 学分层与父子变换。尾根转与尾尖延迟分开。裙影在裙下、腿上，随裙摆。忍者跑由脚底带全身前倾，头回抬，双臂后掠。带袖口的造型允许针对真实前后关系拆必要的覆盖层。 |
+| [官方哈基米运行图层](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/web/kitten/figure.js) | 远侧袖手在躯干和裙下。同一近侧袖手可以在抬高手势中换到发前。借鉴的是同画稿切绘制深度的做法。具体哪只手与肩轴沿用本角色确认的规格。官方哈基米为人形，四足步态另做。 |
+| [形象包契约](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/README.md#形象包)、[官方清单读取器](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/src/packs.ts)、[沙箱入口](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/web/figure-frame.js) | 核对目标版本的 API、清单字段、相对资源路径、工厂和 `ready.words`。加载出图后再查实际触发及退出。检查所用的 `kit.FEATURES` 和旧版降级路径，API 主号相同也可能有新增能力。 |
+
+## 核对实现
 
 | 单独核对的能力 | 实现与验证 |
 | --- | --- |
@@ -9,6 +22,14 @@
 | 角色专属部件 | 按母版挑真正存在而且值得活动的服饰、发束、饰品或尾耳。看它是否只烘在大图上、是否真正绑定、运动时会不会露缺。需要另立图层时按[拆件与补底](WORKFLOW.md#拆件后先补全部件和底层)处理。 |
 | 正式载入路径 | 除了角色自己的调试页面，在归档 Coopanion API 2 `figure-frame.js` 里发送 `init`、`tick`，从包清单读取入口及模型，加载实际贴图。检查 `ready.words` 覆盖公开词表，画面实际绘出。用源码包目录即可在打包前检查。 |
 | 配合宿主工作的状态 | 用报文触发 `talk`、倾听、点醒、目标走路与取消。走路应上报到达或中断。自主活动要在聊天打开时暂停，关闭后恢复。抓起跨屏时先改 `bounds`，再走 `shift`，随后用 `drop` 模拟另一屏松手。角色自存的指针采样坐标也同步平移，避免凭空多出一个甩动。硬落地走实际撞击事件验证眩晕恢复。将这些沙箱结果与原生应用、物理多屏和 DPI 的实机结果分别描述。 |
-| 双语环境提示词 | 正式清单的 `about` 和 `vocab` 提供给宿主。用双语描述当前外观、实际支持的词条、触发条件及姿势。可另存长版作工程交接，两份与运行入口同步。 |
+| 双语环境提示词 | `about` 作为身体描述接入官方环境提示。词表按当前身体实际支持的 `vocab` 渲染，校验 ID、名称、时长和保持态，也要分别实触发 `pet_act` 与对白中的动作标记。角色语言长版留在工程，确认实际出现在清单、宿主配置或相应提示模板。官方模板见[ENV_PROMPT.md](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/src/ENV_PROMPT.md)。 |
+
+## 沙箱之后的原生核对
+
+使用目标 Coopanion 版本的「装扮 → 导入」从最终 ZIP 载入，再从装扮选择角色，验证缩略图、真实透明窗口、双语词条和选中后是否显示正确身体。测试新版覆盖旧包时检查同一 ID 的扫描结果、选中状态和重启后的恢复。网页、单独的帧沙箱和正式导入各记其验证结果。
+
+- **位置与窗口范围。** 桌宠左右边缘、实际缩放和窗口命中圆要走一次。按需要分别给稳定的 `extent`、逐帧的 `outline`、`hits` 与当前姿势的锚点。查气泡、悬停控件、亮起柔光时的裁切，以及挥手、提起、泪滴、长发和抛甩时的边缘。使用 OBS 时再核对 `effects.reach` 和透明画面的范围。正式宿主还有[容器限制](https://github.com/Pal-AI-Lab/Coopanion/blob/8d3b478fcd37d735608e2a9b12a36ce1762636e2/packages/cortico-world-desktop-pet/web/body-host.js)。
+- **输入与退出。** 在真实窗口做点按、摸头、拖起、拖停、轻放、快速甩和指针取消；有多屏或 DPI 混用要求时，在物理设备上看抓取点、窗口交接、落地和气泡的位置。测试语音按键的倾听启停、打字气泡口型和宿主动作词。隐藏窗口可只推进状态，重新显示后回到正确姿势。
+- **按需求取舍。** 触碰部位要让命中结果和清单 `parts` 对应。定制声音通过清单 `sounds` 交宿主播放，核对分类静音。服装轴、配色、部位触发、窗口目标和 OBS 都按需求登记。未验证的目标版本、设备或入口用「待实机」记录。
 
 参考 [星云的宿主动作与视线](../examples/star-witch/docs/cases/xingyun-v2/figure.js)、[黑金魔女的局部视差与独立口型](../examples/star-witch/pack/star-witch/figure.js) 和 [星眠的坐、睡、醒](../examples/star-witch/docs/cases/xingmian/figure.js)。运行的证明要来自宿主报文、贴图或可见画面。将未采用的造型专属功能写清原因，避免接手时当成漏项重新做一遍。

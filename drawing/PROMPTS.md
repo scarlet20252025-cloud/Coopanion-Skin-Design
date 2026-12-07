@@ -32,6 +32,24 @@ Image 1 is the complete approved clothed master and defines angle, scale, palett
 Edit the complete master in Image 1, still wearing the intact original coat and skirt. Draw only the requested [step pose] at the same camera angle. Keep the near and far legs in their original perspective, including the same individual socks, seams and shoes. Keep the front coat panels physically in front of the covered leg areas. Draw the rear panels behind the legs where indicated by the master. Show the original coat overlap at every edge. Reveal only the small piece that naturally peeks through [named opening] in this pose. Preserve all other costume coverage. Return one full clothed animation pose, on transparent RGBA at the original composition.
 ```
 
+已从穿衣动作定位到袜面的真实缺口后，再用下面这段生成该侧独立件。用户给了手补原件时，直接把那张设为编辑目标。另一条腿、带邻件的失败图和整条被挡住的腿都不能充当形状依据。
+
+```text
+Image 1 is the isolated [near/far] leg in its original crop and is the edit target. Image 2 is the full clothed master for this same leg's angle, sock pattern, shoe and brushwork. Image 3 shows the clothed motion and locates the actual missing region. Fill the missing sock or leg surface between [edge A] and [edge B], including [named corner]. Continue the existing fabric and its shading across the inside of the gap. Keep the existing knee, sock stripe, heel and sole where they are. Use only enough new material to reach the original hidden overlap at [boundary]. Return the finished same-side leg in the same crop and scale on transparent RGBA. Keep skirt, coat, hair, their cast shadows, and the other leg out of this texture. An outline along the missing edge alone leaves the part incomplete.
+```
+
+## 外套和袖手分开补画
+
+完整穿衣母版分别供给两次编辑。给第二张图时用对应动作或用户标注，只说明哪个边缘和区域需要续画。
+
+```text
+Edit the coat shell in Image 1 in place. Remove the movable sleeves and hands. Continue the front panel behind them along the original lapel and side seam. Repaint the complete pocket flap, pocket body, lining and interrupted stripe on the panel, preserving the original width, hem, stripe count and placement. The far outer edge must follow [named boundary] and stay inside the approved silhouette. Stop before the sleeve roots. Return the complete sleeveless coat on the original canvas with genuine transparent surroundings.
+```
+
+```text
+Isolate the [near/far] sleeve and its hand from the approved master in Image 1. Keep the shoulder pivot at [landmark], shoulder stripe count and spacing, cuff, fingers and original gesture. Continue the sleeve root just far enough under [named cover] that it remains connected during [highest wave or backswing]. Continue the fabric across that overlap without outlining the hidden shoulder edge. Exclude coat panels, pockets, lapels, hair and torso. Return a single clean transparent part in the original scale and rest orientation.
+```
+
 ## 眨眼与表情制作
 
 1. **先取合格画稿。** 用户已认可的闭眼图若能找到同角度、同构图的可用整脸原稿，直接复用。若只有眼睛局部截图，作为形态参考。用完整睁眼头部裁图做图 1，保留刘海、两眼、下颌和固定饰件；图 2 用用户认可的闭眼参考。有生图补全过、眼区连续的无五官脸底时可加为图 3。品红透明检查图、挖空眼区和眼线提色图只用于诊断，禁止用作编辑底图。缺半闭、全闭时各生成一张完整头脸，可同轮提交。
@@ -49,7 +67,7 @@ Edit Image 1 in place and return one fully painted portrait in the exact same cr
 **全闭帧**
 
 ```text
-Paint the fully closed key of a calm blink. Each eye has one tapered closed eyelid line following the approved reference. Keep the neutral brow and mouth. No visible iris, sclera, open-eye lashes, extra crease or broad eyelid shadow. The far-side line is shorter in the original perspective. Let the lash ends disappear behind the original front bangs where covered.
+Paint the fully closed key of a calm blink. Each eye has one tapered closed lash line in the shape and thickness of the approved reference. If the approved reference has a separate thin upper eyelid crease, keep its color and distance above the lash. Keep the neutral brow and mouth. Remove the open-eye lashes, iris and sclera completely. Keep any unapproved face marks and broad added shading out. The far-side lash is shorter in the original perspective. Let the lash ends disappear behind the original front bangs where covered.
 ```
 
 **半闭帧**
@@ -74,4 +92,4 @@ Image 1 is the approved character and determines outfit, color, proportions and 
 Image 1 is the pinned full master. Image 2 is the candidate that failed in [specific preview frame]. Repaint just [single connected part or matching pose] so [exact edge and occlusion] is correct. Keep the original [two or three landmarks] where they belong. Repair missing paint behind [occluder] only to cover [range of motion]. Match the master outline, scale, brushwork and color. Output clean transparent RGBA with no guides or neighbor pixels.
 ```
 
-[星云 v2 实际发送的独立前发、整件躯干、坐姿与拎起提示词](../examples/star-witch/docs/cases/xingyun-v2/prompts.md) 可直接参照其中的输入分工和画稿描述。
+[星云 v2 的实际生图提示词](../examples/star-witch/docs/cases/xingyun-v2/prompts.md) 可参照独立前发、整件躯干和坐姿的输入分工。拎起只复用现有站姿运动，需要单独画脸时仅取该页的「拎起表情」。
