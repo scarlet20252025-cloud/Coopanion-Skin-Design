@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-07",
+  "testedSourceCommit": "a18999603347dc02b0a50cc53ae7c53f00896865",
+  "method": "Fresh shallow Git checkout outside workspace; new Python venv; npm ci; Playwright headless shell; remove generated outputs in fresh per-case copies; rebuild, compare adopted runtime, package, official ZIP scan, extracted-pack frame tests.",
+  "environment": {
+    "platform": "Windows x64",
+    "python": "3.14.8",
+    "node": "24.21.0",
+    "numpy": "2.5.4",
+    "opencv-python-headless": "5.0.0.93",
+    "Pillow": "13.0.0",
+    "playwright": "1.62.1"
+  },
+  "regressionTests": {
+    "officialReader": 2,
+    "projectStateAndZip": 5,
+    "entryDocuments": 14,
+    "localEntryLinks": 119
+  },
+  "nativeApplicationNewValidation": false,
+  "cases": [
+    {
+      "example": "star-witch",
+      "runtimeFiles": 32,
+      "runtimeMatchesAdopted": true,
+      "sha256": {
+        "LICENSE": "dab1e821a5362a5b2c15107188138b3ece35a2a9945e8c056d83aeed1d8cc664",
+        "NOTICE.md": "fde72fcb4b5394a091cccec5e34da6f68e02ece26fc6460b5f06477856ac73b3",
+        "effects.js": "d76e221084b46f543df0265b2dade3727502627247f447f0834520eb98a1798b",
+        "figure.js": "380e1694d3692014077023fbc56dcf8e115e75576bdc4d0e8a5f3038d52e89d7",
+        "figure.json": "e99762d5c5d72a9f2c0424ab015f1a8e4378be30d1302becddaaf9fda25fc4ed",
+        "model.json": "f439498845c4f84ffa44619bbb8d987a2f8ad074e5275675e0903f5641f09db3",
+        "tex/backHair.png": "66eae0cee9f0f3aeae2c1de066ca5e1f5ccb2a209e57a9f698c5dac501f63110",
+        "tex/blinkFace.png": "4cfb6d67b252f1b47d99fec792d0df620556eda856055328e1dd49036976106f",
+        "tex/body.png": "1c906af7238d794f9d1505c027fe8cb40e884ff1531e45cf097647143e9f046d",
+        "tex/dizzyFar.png": "7167f55f90d68362835ab6cd046fa57a3d578c4b9cc374c65b12329de82eb930",
+        "tex/dizzyNear.png": "d4232de3da1e4c72081f7fe1959c5ee25e1b5da3dd7b6f85564689d9b7799e41",
+        "tex/dizzySeat.png": "eb3f033e1df099b8e2a821176b59eb5f874c938ecaeb9057a0c4642f326111f7",
+        "tex/face.png": "93bd0361aa502eaa65ae075cac98a43c98f66ee07ed45d48b89f8f0da86c7f6e",
+        "tex/frontHair.png": "3910eacc144efb8d27e1655bf50ec93d0dfd913d03390474d71892febb27a3f0",
+        "tex/hat.png": "9aac162239705bf9e39705881427c8881d1ba1c1ec344e779279bee9724d0a80",
+        "tex/hatRim.png": "a10033ed826224957f584a54fbee110b5bf868b6d0f40558fb43dadf6979af6b",
+        "tex/leftArm.png": "7db1b7474d2d702b3ae3c9e69a07bf2f6fc28aab3211a7d65cef056d252d2eff",
+        "tex/leftCover.png": "9d934cc30ca7e189d759c195dc9340a4d2402a1179db2f110b589301b3405de2",
+        "tex/legLeft.png": "33feff113faf6b973febaaae5310ee9e17301a356522790fd5c8bcecd94049c2",
+        "tex/legRight.png": "13cfb01acb1448f1a6193b8319dbef4a813525dd58be86867752f2b20fe7dfe8",
+        "tex/lockLeft.png": "63eef8062ea2e01d3410f5b400609b0e94f8dc5fc7bed17fa7e441f961dd6c77",
+        "tex/lockRight.png": "dc3480641b55c881b1bdd7d62a079e165cd88711c916de466807691e2930b33e",
+        "tex/moodPortrait.png": "68900554dda027c81d833bf8b653ee2418606e4bcd551a69a33b40aacdf1eed4",
+        "tex/rightArm.png": "171b0cc4767c1ac968e68c17aa1ef2cd5d5eb5eefd04ca4443958f448e6f9477",
+        "tex/rightCover.png": "acccdc37c5330fd661a1271b7a0b895702773d950c06df6db4aff18de92213f8",
+        "tex/sitBody.png": "b57caa1674bbb26471fb881be76cd5a33c60223c4317d80150c95959ac1093c5",
+        "tex/skirtBack.png": "1f8fabea1f04785df159a55406132be8da2c28ff246f0b7a58f4674edecaed82",
+        "tex/skirtDepth.png": "8239d230c3e47887d4c657824b6b3a413d21d8623247f194fa54f775ec695576",
+        "tex/sleepBody.png": "d7cc19d2c0aea315eb16714af7b59b53d2f57165b23dadb8b1892c71c1e58bf8",
+        "tex/talkPortrait.png": "bf43caf38d3aaf9a9b926899d847506f380fac9cf6fec0e68cde0dff519987d5",
+        "tex/winkFace.png": "202deef99170ea29f03086972b57483741e84449b7178f0c2468d8fec2601477",
+        "thumb.png": "5f5dfb1cc381784fe6f80b48e318a4658514a4cfa866487109195d3d70cb2a3f"
+      },
+      "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+      "officialScan": true,
+      "frameSmoke": true,
+      "hostRegression": false,
+      "installZip": [
+        {
+          "name": "star-witch-0.1.2.zip",
+          "sha256": "ddc1515a775116f2b36fd79084c1dc0b8fb63478b67153e4d20cd1c679fbe3b3"
+        }
+      ]
+    },
+    {
+      "example": "kai",
+      "runtimeFiles": 19,
+      "runtimeMatchesAdopted": true,
+      "sha256": {
+        "effects.js": "ec97f488992bdf732d373e32e2339c7e11f615eba8f400ddd2920358b05c8086",
+        "face-motion.js": "7be941c0f1bc38e7b4af9abbc920e775e67bb2303572ad874aa55806c21c9041",
+        "figure.js": "eea09629e7268113752e09f1689ddc3f6dbbd48b152639c0ccfe882ba469b950",
+        "figure.json": "fca61572241b8c8fe0830aea9fcabf98664fe9cfc9835aefacaddc5836d59365",
+        "head-gestures.js": "4058a59bd3867a21199cd6f6e1a20b5af27a0828837135e21da79f61df100c35",
+        "model.json": "c4d108fa3650013c518fbcfdecd8b2f64a5ea5cc686a30d17a151d9ca732763b",
+        "tex/costume-portraits-v2.png": "606c3c327a0755541aa627b95fb261f5f276def89ee6fd554ac465412512498d",
+        "tex/costume-skirt.png": "8774f33d8ec9ba26a29bbbed57d733e3d018a226fbbd6b05cf5c1dde7d614164",
+        "tex/gait-leg-far.png": "b62c3f276a26a527aced3e8b4ba8e0c7cb8f98aadbac0698be447dc22aaee498",
+        "tex/gait-leg-near.png": "65c0c67e458cdb2ac805d9f7884e89f43615ad440fb8b0be971f90d27ac2772a",
+        "tex/seat-body.png": "e6fdf34805c52ac98f6c67f03877802845f61ac24641f03407daec77432b4ffa",
+        "tex/seat-head-v2.png": "f94790a399d45a87bf130cc7c18d85f2d04d0872e3e542d9776fa1c439e8297d",
+        "tex/standing-arm-far.png": "109e85bc173806bc2500e0e4656259ce02b8eec01c40b2dca8a707aac4017e5e",
+        "tex/standing-arm-near.png": "c40b26aa33cc1e411d8842865f72fd094d0431a8f52c0b57b4765f891ffcd79a",
+        "tex/standing-body.png": "2c5f011fe1ec58783cccb790738336513456f66446bc5d741fe669573dbb217b",
+        "tex/standing-coat.png": "6adce0c65cf56b4c5666b559208daaae8fc6d4aed7597b16124c1176af8c82dc",
+        "tex/standing-lapel.png": "fa24f939e4dffdf86a80c91540ef2f14b6130f411a6fc842f418b58b2002bbfe",
+        "tex/standing-vest-repair.png": "b45fefd2e6596e6a63397c23bf70ec6455f74587c6c1c0825729c4e9f1fd0521",
+        "thumb.png": "b7f1d5834adda3581f4492b0fd50e25579212bdecb6a655e87623f3cd8c76b84"
+      },
+      "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+      "officialScan": true,
+      "frameSmoke": true,
+      "hostRegression": true,
+      "installZip": [
+        {
+          "name": "凯伊-0.2.3.zip",
+          "sha256": "dd951696ac9cd82d0199b53938f7a2851a09147b86c010aae5bfd7cb4080c848"
+        }
+      ]
+    }
+  ],
+  "postDocumentationEntryCheck": "14 entry documents and 119 links passed after recording final evidence; runtime/tool code remains the tested source commit."
+}

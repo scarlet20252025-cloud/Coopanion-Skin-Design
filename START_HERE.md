@@ -21,7 +21,7 @@
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 npm ci
-npx playwright install chromium
+npx playwright install chromium --only-shell
 ```
 
 其他平台用 `python3.14` 和 `.venv/bin/python`。下方 `python` 指已安装这些依赖的解释器。可先激活虚拟环境，或全部换成它的完整路径。官方清单扫描器解压 ZIP 时使用 `PYTHON` 环境变量指定的解释器，默认 `python`；解压只依赖标准库。
